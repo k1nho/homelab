@@ -5,6 +5,7 @@ resources:
   - ../../base
   - secrets.yaml
   - ingress.yaml
+  - backup-db.yaml
 
 patchesStrategicMerge:
   - db.yaml

@@ -1,0 +1,23 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: linkding-test-db
+spec:
+  instances: 3
+  storage:
+    # storageClass: "local-path"
+    size: 1Gi
+
+  imageName: ghcr.io/cloudnative-pg/postgresql:18.3
+
+  # Monitoring
+  monitoring:
+    enablePodMonitor: false
+
+  # Bootstrap DB
+  bootstrap:
+    database: linkding
+    owner: linkding
+    recovery:
+      backup:
+        name: linkding-db-20260725162532
