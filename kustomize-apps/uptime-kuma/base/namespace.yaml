@@ -2,3 +2,5 @@ kind: Namespace
 apiVersion: v1
 metadata:
   name: uptime-kuma
+  labels:
+    goldilocks.fairwinds.com/enabled: "true"
