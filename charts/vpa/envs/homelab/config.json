@@ -1,0 +1,9 @@
+{
+  "namespace": "kube-system",
+  "repoURL": "https://charts.fairwinds.com/stable",
+  "chart": "vpa",
+  "targetRevision": "5.2.0",
+  "env": "homelab",
+  "priority": "0",
+  "serverSideApply": true
+}
