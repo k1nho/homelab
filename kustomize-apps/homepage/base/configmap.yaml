@@ -78,6 +78,10 @@ data:
             description: CNPG Kubernetes Operator for PostgreSQL database clusters
 
     - Monitoring:
+        - Goldilocks:
+            icon: goldilocks.png
+            href: https://goldilocks.manakin-koi.ts.net
+            description: Requests/Limits Recommender 
         - Grafana:
             icon: grafana.png
             href: https://grafana.manakin-koi.ts.net 
