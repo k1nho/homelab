@@ -1,0 +1,8 @@
+{
+  "namespace": "goldilocks",
+  "repoURL": "https://charts.fairwinds.com/stable",
+  "chart": "goldilocks",
+  "targetRevision": "11.3.1",
+  "env": "homelab",
+  "priority": "1"
+}
