@@ -2,3 +2,5 @@ kind: Namespace
 apiVersion: v1
 metadata:
   name: homepage
+  labels:
+    goldilocks.fairwinds.com/enabled: "true"
