@@ -1,0 +1,5 @@
+vpa:
+  enabled: false
+
+metrics-server:
+  enabled: false
