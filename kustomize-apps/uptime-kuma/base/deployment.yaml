@@ -26,6 +26,12 @@ spec:
       containers:
         - name: uptime-kuma
           image: louislam/uptime-kuma:2.2.1
+          resources:
+            requests:
+              cpu: "25m"
+              memory: "256Mi"
+            limits:
+              memory: "512Mi"
           env:
             # Disable IPv6 to force IPv4 resolution
             - name: NODE_OPTIONS
