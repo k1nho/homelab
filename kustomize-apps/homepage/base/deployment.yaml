@@ -25,6 +25,12 @@ spec:
         - name: homepage
           image: "ghcr.io/gethomepage/homepage:v1.12.3"
           imagePullPolicy: Always
+          resources:
+            requests:
+              cpu: "25m"
+              memory: "256Mi"
+            limits:
+              memory: "512Mi"
           env:
             - name: MY_POD_IP
               valueFrom:
