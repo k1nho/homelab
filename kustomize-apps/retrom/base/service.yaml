@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: retrom
+  labels:
+    app.kubernetes.io/name: retrom
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: retrom
+  ports:
+    - name: http
+      port: 5101
+      targetPort: 5101
