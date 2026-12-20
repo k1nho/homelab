@@ -100,6 +100,10 @@ data:
             icon: linkding.png
             href: https://linkding.manakin-koi.ts.net 
             description: Bookmark Manager 
+        - Retrom:
+            icon: mdi-gamepad-variant
+            href: https://retrom.manakin-koi.ts.net
+            description: Game Emulator 
         
 
 
