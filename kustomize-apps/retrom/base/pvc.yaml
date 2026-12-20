@@ -1,0 +1,23 @@
+# The Data PVC (Save Files)
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: retrom-data-pvc
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+---
+# The Library PVC (ROMS)
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: retrom-library-pvc
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 20Gi

@@ -1,0 +1,17 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: retrom-db
+spec:
+  instances: 3
+  storage:
+    size: 2Gi
+
+  imageName: ghcr.io/cloudnative-pg/postgresql:18.3
+
+  bootstrap:
+    initdb:
+      database: retrom
+      owner: retrom
+      secret:
+        name: retrom-db-user-credentials

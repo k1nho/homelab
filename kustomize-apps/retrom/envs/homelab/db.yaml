@@ -1,0 +1,41 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: retrom-db
+spec:
+  instances: 3
+  storage:
+    size: 2Gi
+
+  imageName: ghcr.io/cloudnative-pg/postgresql:18.3
+
+  monitoring:
+    enablePodMonitor: true
+
+  bootstrap:
+    initdb:
+      database: retrom
+      owner: retrom
+      secret:
+        name: retrom-db-user-credentials
+
+  # Backup to object storage
+  backup:
+    barmanObjectStore:
+      destinationPath: s3://retrom/backups/
+      endpointURL: http://garage-homelab.garage.svc.cluster.local:3900
+      s3Credentials:
+        accessKeyId:
+          name: retrom-garage-creds
+          key: AWS_ACCESS_KEY_ID
+        secretAccessKey:
+          name: retrom-garage-creds
+          key: AWS_SECRET_ACCESS_KEY
+      wal:
+        compression: gzip
+      data:
+        compression: gzip
+        encryption: AES256
+        immediateCheckpoint: false
+        jobs: 2
+    retentionPolicy: "30d"

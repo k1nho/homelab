@@ -1,0 +1,65 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: retrom-library-sync
+spec:
+  schedule: "0 12 * * 1"
+  timeZone: "America/New_York"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: OnFailure
+          affinity:
+            podAffinity:
+              requiredDuringSchedulingIgnoredDuringExecution:
+                - labelSelector:
+                    matchLabels:
+                      app.kubernetes.io/name: retrom
+                  topologyKey: kubernetes.io/hostname
+          containers:
+            - name: rclone
+              image: rclone/rclone:1.68
+              args:
+                - copy
+                - garage:retrom/library
+                - /library
+                - --fast-list
+                - --transfers
+                - "8"
+                - --checkers
+                - "16"
+                - --ignore-existing
+              env:
+                - name: RCLONE_CONFIG_GARAGE_TYPE
+                  value: s3
+                - name: RCLONE_CONFIG_GARAGE_PROVIDER
+                  value: Other
+                - name: RCLONE_CONFIG_GARAGE_ENV_AUTH
+                  value: "true"
+                - name: RCLONE_CONFIG_GARAGE_ENDPOINT
+                  value: http://garage-homelab.garage.svc.cluster.local:3900
+                - name: RCLONE_CONFIG_GARAGE_REGION
+                  value: us-east-1
+                - name: RCLONE_CONFIG_GARAGE_FORCE_PATH_STYLE
+                  value: "true"
+                - name: AWS_ACCESS_KEY_ID
+                  valueFrom:
+                    secretKeyRef:
+                      name: retrom-garage-creds
+                      key: AWS_ACCESS_KEY_ID
+                - name: AWS_SECRET_ACCESS_KEY
+                  valueFrom:
+                    secretKeyRef:
+                      name: retrom-garage-creds
+                      key: AWS_SECRET_ACCESS_KEY
+              volumeMounts:
+                - name: library
+                  mountPath: /library
+          volumes:
+            - name: library
+              persistentVolumeClaim:
+                claimName: retrom-library-pvc
