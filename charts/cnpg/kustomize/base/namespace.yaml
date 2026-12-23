@@ -1,0 +1,6 @@
+kind: Namespace
+apiVersion: v1
+metadata:
+  name: cnpg-system
+  labels:
+    goldilocks.fairwinds.com/enabled: "true"

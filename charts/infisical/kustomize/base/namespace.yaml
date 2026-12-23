@@ -1,0 +1,6 @@
+kind: Namespace
+apiVersion: v1
+metadata:
+  name: infisical-secrets-operator
+  labels:
+    goldilocks.fairwinds.com/enabled: "true"

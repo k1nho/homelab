@@ -33,7 +33,6 @@ spec:
       # Sync policy with optional ServerSideApply
       syncPolicy:
         syncOptions:
-          - CreateNamespace=true
           - ServerSideApply={{ default false (index . "serverSideApply") }}
         automated:
           prune: true
